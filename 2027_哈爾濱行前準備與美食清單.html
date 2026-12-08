@@ -142,17 +142,28 @@
   }
   .checklist.grid-3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
   }
-  @media (max-width: 600px) {
+  @media (max-width: 760px) {
+    .checklist.grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 480px) {
     .checklist.grid-3 { grid-template-columns: repeat(2, 1fr); }
   }
   .checklist.grid-3 li {
     margin-bottom: 0;
     border: 1px solid #e2e8f0;
     border-bottom: 1px solid #e2e8f0;
-    padding: 8px 10px;
+    padding: 5px 7px;
+    gap: 6px;
+  }
+  .checklist.grid-3 label {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .checklist.grid-3 .sub-note {
+    font-size: 10.5px;
   }
   .checklist.grid-3 li.done {
     border-color: #86efac;
@@ -398,7 +409,6 @@
         <button class="btn-soft" onclick="exportPageBackup()">📤 匯出本頁備份 (.json)</button>
         <button class="btn-soft" onclick="document.getElementById('importPageInput').click()">📥 匯入本頁備份</button>
         <input type="file" id="importPageInput" accept=".json,application/json" style="display:none;" onchange="importPageBackup(event)">
-        <button class="btn-soft" onclick="resetChecklist()">↺ 恢復預設清單</button>
       </div>
     </div>
     <div class="add-inline">
@@ -438,17 +448,17 @@
   </div>
 
   <!-- Section 3: Food Recommendations -->
-  <h2>🍜 沿線必吃美食推薦（依路線地區整理）</h2>
+  <h2>🍜 沿線必吃美食推薦（點擊店名／市場可開啟高德地圖）</h2>
   <div class="grid-2">
     <div class="card">
       <span class="food-tag">❄️ 哈爾濱（1/5–1/6 &amp; 1/11–1/12）</span>
       <h3>冰城經典東北菜・早市・俄式風味</h3>
       <ul class="food-list">
-        <li><strong>鍋包肉</strong>：百年老店「老廚家」（道台府創始店，酸甜酥脆必點）。</li>
-        <li><strong>鐵鍋燉</strong>：山河屯鐵鍋燉（大鵝／排骨燉豆角粉條配玉米餅子，冬天吃超暖）。</li>
-        <li><strong>紅專街早市（1/6 必逛）</strong>：尹胖子油炸糕、雞蛋漢堡、豆腐腦、熱羊湯、冰糖葫蘆、凍梨。</li>
-        <li><strong>中華巴洛克街區</strong>：老鼎豐糕點、張包鋪（排骨包子＋豆腐腦）。</li>
-        <li><strong>中央大街＆伴手禮</strong>：馬迭爾冰棍（原味奶香）、秋林里道斯紅腸、格瓦斯、大列巴、俄式西餐（波特曼／華梅西餐廳）。</li>
+        <li><strong>鍋包肉</strong>：百年老店「<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E8%80%81%E5%8E%A8%E5%AE%B6%E9%81%93%E5%8F%B0%E5%BA%9C%E5%BA%97&callnative=1" target="_blank" style="color:#0284c7;font-weight:600;text-decoration:none;">老廚家（道台府創始店）🧭</a>」（酸甜酥脆必點）。</li>
+        <li><strong>鐵鍋燉</strong>：<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E5%B1%B1%E6%B2%B3%E5%B1%AF%E9%93%81%E9%94%85%E7%82%96&callnative=1" target="_blank" style="color:#0284c7;font-weight:600;text-decoration:none;">山河屯鐵鍋燉 🧭</a>（大鵝／排骨燉豆角粉條配玉米餅子）。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E7%BA%A2%E4%B8%93%E8%A1%97%E6%97%A9%E5%B8%82&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">紅專街早市 🧭</a>（1/6 必逛）</strong>：<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E5%B0%B9%E8%83%96%E5%AD%90%E6%B2%B9%E7%82%B8%E7%B3%95&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">尹胖子油炸糕</a>、雞蛋漢堡、豆腐腦、熱羊湯、冰糖葫蘆、凍梨。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E4%B8%AD%E5%8D%8E%E5%B7%B4%E6%B4%9B%E5%85%8B%E9%A3%8E%E6%83%85%E8%A1%97&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">中華巴洛克街區 🧭</a></strong>：<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E8%80%81%E9%BC%8E%E4%B8%B0&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">老鼎豐糕點 🧭</a>、<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E5%BC%A0%E5%8C%85%E9%93%BA&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">張包鋪（排骨包子）🧭</a>。</li>
+        <li><strong>中央大街＆伴手禮</strong>：<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E9%A9%AC%E8%BF%AD%E5%B0%94%E5%86%B7%E9%A5%AE%E5%8E%85&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">馬迭爾冰棍 🧭</a>、<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E7%A7%8B%E6%9E%97%E9%87%8C%E9%81%93%E6%96%AF&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">秋林里道斯紅腸 🧭</a>、俄式西餐（<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E6%B3%A2%E7%89%B9%E6%9B%BC%E8%A5%BF%E9%A4%90%E5%8E%85&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">波特曼 🧭</a>／<a href="https://uri.amap.com/search?keyword=%E5%93%88%E5%B0%94%E6%BB%A8%E5%8D%8E%E6%A2%85%E8%A5%BF%E9%A4%90%E5%8E%85&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">華梅西餐廳 🧭</a>）。</li>
       </ul>
     </div>
     <div class="card">
@@ -456,27 +466,63 @@
       <h3>林海雪原農家菜・冬捕鮮魚</h3>
       <ul class="food-list">
         <li><strong>東北農家菜</strong>：小雞燉蘑菇（榛蘑）、殺豬菜（酸菜白肉血腸）、豬肉燉粉條。</li>
-        <li><strong>雪鄉特色小吃</strong>：東北凍梨／凍柿子（泡冷水退冰出脆冰殼再吃）、烤地瓜、雪地粘豆包。</li>
-        <li><strong>鏡泊湖冬捕全魚宴（1/9）</strong>：湖水現撈的清燉胖頭魚湯、醬燜鯽魚，寒冬喝熱魚湯最對味。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E9%9B%AA%E4%B9%A1%E9%9B%AA%E9%9F%B5%E5%A4%A7%E8%A1%97&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">雪鄉雪韻大街小吃 🧭</a></strong>：東北凍梨／凍柿子（泡冷水退冰出脆冰殼再吃）、烤地瓜、雪地粘豆包。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E9%95%9C%E6%B3%8A%E6%B9%96%E5%8D%97%E6%B9%96%E5%A4%B4&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">鏡泊湖冬捕全魚宴 🧭</a>（1/9）</strong>：湖水現撈的清燉胖頭魚湯、醬燜鯽魚，寒冬喝熱魚湯最對味。</li>
       </ul>
     </div>
     <div class="card">
       <span class="food-tag">🌋 長白山・二道白河（1/9–1/10）</span>
       <h3>溫泉美食・韓式暖鍋</h3>
       <ul class="food-list">
-        <li><strong>長白山溫泉雞蛋</strong>：聚龍溫泉群旁用 83°C 天然硫磺泉煮熟，蛋白嫩滑像豆花（僅蛋黃凝固）。</li>
-        <li><strong>二道白河鎮晚餐</strong>：東北鐵鍋燉大鵝、朝鮮族部隊鍋／石鍋拌飯、辣白菜炒五花肉。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E9%95%BF%E7%99%BD%E5%B1%B1%E8%81%9A%E9%BE%99%E6%B8%A9%E6%B3%89&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">長白山聚龍溫泉雞蛋 🧭</a></strong>：用 83°C 天然硫磺泉煮熟，蛋白嫩滑像豆花（僅蛋黃凝固）。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E4%BA%8C%E9%81%93%E7%99%BD%E6%B2%B3%E9%95%87%E7%BE%8E%E9%A3%9F&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">二道白河鎮晚餐 🧭</a></strong>：東北鐵鍋燉大鵝、朝鮮族部隊鍋／石鍋拌飯、辣白菜炒五花肉。</li>
       </ul>
     </div>
     <div class="card">
       <span class="food-tag">🇰🇷 延吉（1/10–1/11）</span>
       <h3>朝鮮族美食天堂（必吃清單！）</h3>
       <ul class="food-list">
-        <li><strong>延吉水上市場早市</strong>：現打打糕、米腸、七彩油條、土豆餅、泡菜。</li>
-        <li><strong>延吉冷麵＋鍋包肉</strong>：服務大樓延吉冷麵（冰涼蕎麥麵配熱呼呼鍋包肉，在地經典吃法）。</li>
-        <li><strong>參雞湯＆包飯</strong>：張師傅參雞湯、元奶奶包飯（五花肉生菜包飯）。</li>
-        <li><strong>韓式烤肉＆咖啡</strong>：延邊特色炭火烤肉、延吉大學網紅牆旁咖啡廳（買「延吉」字樣杯套拍照）。</li>
+        <li><strong><a href="https://uri.amap.com/search?keyword=%E5%BB%B6%E5%90%89%E6%B0%B4%E4%B8%8A%E5%B8%82%E5%9C%BA&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">延吉水上市場早市 🧭</a></strong>：現打打糕、米腸、七彩油條、土豆餅、泡菜。</li>
+        <li><strong>延吉冷麵＋鍋包肉</strong>：<a href="https://uri.amap.com/search?keyword=%E5%BB%B6%E5%90%89%E6%9C%8D%E5%8A%A1%E5%A4%A7%E6%A5%BC%E5%86%B7%E9%9D%A2&callnative=1" target="_blank" style="color:#0284c7;font-weight:600;text-decoration:none;">服務大樓延吉冷麵 🧭</a>（冰涼蕎麥麵配熱呼呼鍋包肉，在地經典吃法）。</li>
+        <li><strong>參雞湯＆包飯</strong>：<a href="https://uri.amap.com/search?keyword=%E5%BB%B6%E5%90%89%E5%BC%A0%E5%B8%88%E5%82%85%E5%8F%82%E9%B8%A1%E6%B1%A4&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">張師傅參雞湯 🧭</a>、<a href="https://uri.amap.com/search?keyword=%E5%BB%B6%E5%90%89%E5%85%83%E5%A5%B6%E5%A5%B6%E5%8C%85%E9%A5%AD&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">元奶奶包飯 🧭</a>（五花肉生菜包飯）。</li>
+        <li><strong>韓式烤肉＆咖啡</strong>：延邊特色炭火烤肉、<a href="https://uri.amap.com/search?keyword=%E5%BB%B6%E8%BE%B9%E5%A4%A7%E5%AD%A6%E7%BD%91%E7%BA%A2%E5%BC%B9%E5%B9%95%E5%A2%99&callnative=1" target="_blank" style="color:#0284c7;text-decoration:none;">延吉大學網紅牆旁咖啡廳 🧭</a>（買「延吉」字樣杯套拍照）。</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- Custom Food List with Auto Amap Link -->
+  <div class="card" style="margin-top: 14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div>
+        <strong style="font-size:14px; color:#0f2942;">📝 我的自訂美食清單（依商店名稱一鍵開啟高德地圖）</strong>
+        <div style="font-size:12px; color:#64748b;">輸入品名與商店名稱後，系統會自動產生高德地圖搜尋導航連結（同步包含於「匯出本頁備份」）。</div>
+      </div>
+    </div>
+    <div class="add-inline" style="flex-wrap:wrap; margin-top:0; margin-bottom:12px;">
+      <select id="foodRegion" style="flex:0 0 auto; width:130px;">
+        <option value="哈尔滨">❄️ 哈爾濱</option>
+        <option value="雪乡">🏔️ 雪鄉／亞布力</option>
+        <option value="二道白河">🌋 長白山</option>
+        <option value="延吉">🇰🇷 延吉</option>
+        <option value="">🌐 不限地區</option>
+      </select>
+      <input type="text" id="foodItemInput" placeholder="品名（例如：馬迭爾冰棍）" style="min-width:140px;">
+      <input type="text" id="foodShopInput" placeholder="商店名稱（例如：馬迭爾冷飲廳）" style="min-width:170px;">
+      <button class="btn-primary" onclick="addCustomFood()">＋ 新增美食</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 15%;">地區</th>
+            <th style="width: 24%;">品名</th>
+            <th style="width: 35%;">商店名稱</th>
+            <th style="width: 20%;">高德地圖導航</th>
+            <th style="width: 6%;"></th>
+          </tr>
+        </thead>
+        <tbody id="customFoodBody"></tbody>
+      </table>
     </div>
   </div>
 
@@ -494,7 +540,7 @@
 </div>
 
 <script>
-const CHECK_KEY = 'harbin_2027_checklist_v8';
+const CHECK_KEY = 'harbin_2027_checklist_v10';
 const CONTACT_KEY = 'harbin_2027_contacts_v1';
 const DRIVE_KEY = 'harbin_2027_drive_url_v1';
 
@@ -504,22 +550,19 @@ const CAT_META = {
 };
 
 const DEFAULT_CHECKS = [
-  { id: 'c4', cat: 'health', done: false, text: '流感疫苗', note: '出發前 2 週接種' },
+  { id: 'c4', cat: 'health', done: false, text: '流感疫苗', note: '' },
   { id: 'c5a', cat: 'health', done: false, text: '感冒退燒藥', note: '' },
   { id: 'c5b', cat: 'health', done: false, text: '腸胃藥', note: '' },
-  { id: 'c5c', cat: 'health', done: false, text: '暈車藥', note: 'D4/D6 長途拉車' },
+  { id: 'c5c', cat: 'health', done: false, text: '暈車藥', note: '' },
   { id: 'c5d', cat: 'health', done: false, text: 'OK 繃', note: '' },
-  { id: 'c5e', cat: 'health', done: false, text: '保濕乳液', note: '東北極乾燥' },
+  { id: 'c5e', cat: 'health', done: false, text: '保濕乳液', note: '' },
   { id: 'c5f', cat: 'health', done: false, text: '護唇膏', note: '' },
-  { id: 'c6a', cat: 'health', done: false, text: '極寒暖暖包', note: '貼式／手握／鞋底' },
-  { id: 'c6b', cat: 'health', done: false, text: '手機防凍貼／行動電源', note: '防低溫關機' },
-  { id: 'c7', cat: 'health', done: false, text: '太陽眼鏡', note: '防雪盲刺眼' },
+  { id: 'c6a', cat: 'health', done: false, text: '極寒暖暖包', note: '' },
+  { id: 'c6b', cat: 'health', done: false, text: '手機防凍貼／行動電源', note: '' },
+  { id: 'c7', cat: 'health', done: false, text: '太陽眼鏡', note: '' },
 
   { id: 'c11', cat: 'offline', done: false, text: '東航來回機票電子憑證截圖', note: '1/5 TPE→HRB、1/13 HRB→TPE（含訂位代號、航班時間與浦東轉機直掛資訊）。', cloudUrl: 'https://drive.google.com/file/d/1zIEqczNErTSXtmyxEgA0UCg8xB5jo-v3/view?usp=share_link' },
-  { id: 'c12', cat: 'offline', done: false, text: '哈爾濱博物館亞朵酒店訂房憑證截圖', note: '1/5、1/11–1/12 住宿訂單，含飯店中文地址與電話（給司機看）。', cloudUrl: '' },
-  { id: 'c13', cat: 'offline', done: false, text: '6 天 5 晚私享小團確認單＆冰雪大世界快速通憑證', note: '含行程確認書、贈送項目明細與 1/12 快速通 QR Code 截圖。', cloudUrl: '' },
-  { id: 'c14', cat: 'offline', done: false, text: '下載高德地圖「離線地圖包」', note: '事先下載：哈爾濱市、牡丹江市（雪鄉/鏡泊湖）、延邊州（長白山/延吉）。', cloudUrl: '' },
-  { id: 'c15', cat: 'offline', done: false, text: '準備中港澳免翻牆 eSIM／漫遊與證件照備份', note: '確保大陸境內可正常使用 LINE 與聯絡台灣親友；手機存一份台胞證／護照照片備份。', cloudUrl: '' }
+  { id: 'c12', cat: 'offline', done: false, text: '哈爾濱博物館亞朵酒店訂房憑證截圖', note: '1/5、1/11–1/12 住宿訂單，含飯店中文地址與電話（給司機看）。', cloudUrl: '' }
 ];
 
 const DEFAULT_CONTACTS = [
@@ -531,8 +574,10 @@ const DEFAULT_CONTACTS = [
   { role: '🏠 台灣緊急聯絡人', name: '', phone: '', note: '' }
 ];
 
+const FOOD_KEY = 'harbin_2027_foods_v1';
 let checks = [];
 let contacts = [];
+let foods = [];
 
 function loadAll() {
   try {
@@ -541,16 +586,26 @@ function loadAll() {
   try {
     contacts = JSON.parse(localStorage.getItem(CONTACT_KEY)) || structuredClone(DEFAULT_CONTACTS);
   } catch { contacts = structuredClone(DEFAULT_CONTACTS); }
+  try {
+    foods = JSON.parse(localStorage.getItem(FOOD_KEY)) || [];
+  } catch { foods = []; }
 }
 
 function saveChecks() { localStorage.setItem(CHECK_KEY, JSON.stringify(checks)); }
 function saveContacts() { localStorage.setItem(CONTACT_KEY, JSON.stringify(contacts)); }
+function saveFoods() { localStorage.setItem(FOOD_KEY, JSON.stringify(foods)); }
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 let itemFilesCache = {};
+let manageMode = { health: false, offline: false };
+
+function toggleManageMode(cat) {
+  manageMode[cat] = !manageMode[cat];
+  renderChecklist();
+}
 
 async function refreshFilesCache() {
   try {
@@ -582,7 +637,15 @@ function renderChecklist() {
     const card = document.createElement('div');
     card.className = 'card';
     card.style.gridColumn = '1 / -1';
-    card.innerHTML = `<h3><span>${CAT_META[cat].title}</span><span style="font-size:12px;color:#64748b;">${doneCount}/${items.length}</span></h3>`;
+    const isManage = !!manageMode[cat];
+    card.innerHTML = `
+      <h3>
+        <span>${CAT_META[cat].title}</span>
+        <span style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12px;color:#64748b;">${doneCount}/${items.length}</span>
+          <button class="btn-soft" style="padding:3px 9px; font-size:11.5px; ${isManage ? 'background:#fef2f2; border-color:#fecaca; color:#dc2626;' : ''}" onclick="toggleManageMode('${cat}')">${isManage ? '✅ 完成' : '🗑️ 管理／刪除'}</button>
+        </span>
+      </h3>`;
 
     const ul = document.createElement('ul');
     ul.className = cat === 'health' ? 'checklist grid-3' : 'checklist';
@@ -597,6 +660,7 @@ function renderChecklist() {
           <button class="btn-soft" style="padding:4px 10px; font-size:12px;" onclick="setCloudUrl('${item.id}')">🔗 ${hasCloud ? '修改雲端連結' : '設定雲端連結'}</button>
         </div>
       ` : '';
+      const delBtn = isManage ? `<button class="del-mini" style="color:#e11d48; font-size:12px; font-weight:600;" title="刪除" onclick="deleteCheck('${item.id}')">刪除</button>` : '';
       li.innerHTML = `
         <input type="checkbox" id="${item.id}" ${item.done ? 'checked' : ''} onchange="toggleCheck('${item.id}')">
         <label for="${item.id}">
@@ -604,6 +668,7 @@ function renderChecklist() {
           ${item.note ? `<span class="sub-note">${esc(item.note)}</span>` : ''}
           ${fileBtns}
         </label>
+        ${delBtn}
       `;
       ul.appendChild(li);
     });
@@ -656,7 +721,8 @@ function exportPageBackup() {
     version: 1,
     exportedAt: new Date().toISOString(),
     checks: checks,
-    contacts: contacts
+    contacts: contacts,
+    foods: foods
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -684,9 +750,14 @@ function importPageBackup(event) {
         contacts = data.contacts;
         saveContacts();
       }
+      if (Array.isArray(data.foods)) {
+        foods = data.foods;
+        saveFoods();
+      }
       renderChecklist();
       renderContacts();
-      alert('成功匯入本頁清單與聯絡人資料！');
+      renderCustomFoods();
+      alert('成功匯入本頁清單、聯絡人與美食資料！');
     } catch (err) {
       alert('讀取備份檔失敗，請確認是否為有效的 .json 備份檔。');
     } finally {
@@ -848,11 +919,69 @@ function closeModal() {
   document.getElementById('modalBody').innerHTML = '';
 }
 
+function renderCustomFoods() {
+  const tbody = document.getElementById('customFoodBody');
+  if (!tbody) return;
+  if (!foods.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:12px;">尚無自訂美食紀錄，可在上方輸入「品名」與「商店名稱」新增</td></tr>';
+    return;
+  }
+  tbody.innerHTML = '';
+  const regionLabels = { '哈尔滨': '❄️ 哈爾濱', '雪乡': '🏔️ 雪鄉／亞布力', '二道白河': '🌋 長白山', '延吉': '🇰🇷 延吉', '': '🌐 不限地區' };
+  foods.forEach((f, idx) => {
+    const tr = document.createElement('tr');
+    const kw = (f.region ? f.region + ' ' : '') + (f.shop || f.item || '');
+    const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(kw.trim())}&callnative=1`;
+    const regionOpts = Object.keys(regionLabels).map(k =>
+      `<option value="${k}" ${(f.region || '') === k ? 'selected' : ''}>${regionLabels[k]}</option>`
+    ).join('');
+    tr.innerHTML = `
+      <td><select onchange="updateCustomFood(${idx}, 'region', this.value)">${regionOpts}</select></td>
+      <td><input type="text" value="${esc(f.item)}" placeholder="品名" oninput="updateCustomFood(${idx}, 'item', this.value)"></td>
+      <td><input type="text" value="${esc(f.shop)}" placeholder="商店名稱" oninput="updateCustomFood(${idx}, 'shop', this.value)"></td>
+      <td>
+        ${(f.shop || f.item) ? `<a href="${amapUrl}" target="_blank" class="btn-soft" style="display:inline-flex; align-items:center; gap:4px; background:#f0f9ff; border-color:#bae6fd; color:#0284c7; text-decoration:none; font-size:12px;">🧭 開啟高德地圖</a>` : '<span style="color:#94a3b8;font-size:12px;">請填商店名稱</span>'}
+      </td>
+      <td style="text-align:center;"><button class="del-mini" title="刪除" onclick="deleteCustomFood(${idx})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function addCustomFood() {
+  const region = document.getElementById('foodRegion').value;
+  const itemEl = document.getElementById('foodItemInput');
+  const shopEl = document.getElementById('foodShopInput');
+  const item = itemEl.value.trim();
+  const shop = shopEl.value.trim();
+  if (!item && !shop) return;
+  foods.push({ region, item, shop });
+  itemEl.value = '';
+  shopEl.value = '';
+  saveFoods();
+  renderCustomFoods();
+}
+
+function updateCustomFood(idx, field, val) {
+  foods[idx][field] = val;
+  saveFoods();
+  if (field === 'region' || field === 'shop') {
+    renderCustomFoods();
+  }
+}
+
+function deleteCustomFood(idx) {
+  foods.splice(idx, 1);
+  saveFoods();
+  renderCustomFoods();
+}
+
 (async function init() {
   loadAll();
   await refreshFilesCache();
   renderChecklist();
   renderContacts();
+  renderCustomFoods();
 })();
 </script>
 </body>
