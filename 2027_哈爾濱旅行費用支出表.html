@@ -299,6 +299,9 @@
     <div class="btn-group">
       <button class="btn-excel" onclick="exportExcel()">📥 匯出 Excel (.xls)</button>
       <button class="btn-soft" onclick="exportCSV()">📄 匯出 CSV</button>
+      <button class="btn-soft" onclick="exportBackup()">📤 匯出數據備份</button>
+      <button class="btn-soft" onclick="document.getElementById('importFileInput').click()">📥 匯入數據</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
     </div>
   </div>
 
@@ -340,19 +343,19 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'harbin_2027_expenses_v4';
+const STORAGE_KEY = 'harbin_2027_expenses_v5';
 const RATE_KEY = 'harbin_2027_rate_v2';
 
 const CATEGORIES = ['機票', '團費', '住宿', '餐飲', '交通', '門票', '購物', '刷卡', '其他'];
 const PAY_METHODS = ['刷卡', '人民幣現金', '台幣現金', '支付寶／微信', '轉帳'];
 
 const DEFAULT_ROWS = [
-  { date: '2027-01-05', category: '機票', payMethod: '刷卡', name: '東航來回機票 (TPE ↔ HRB, 1人)', rmb: 2909, twd: '', note: '已訂位・1/5去 1/13回（浦東轉機・直掛）' },
-  { date: '2027-01-05', category: '機票', payMethod: '刷卡', name: '東航來回機票 (TPE ↔ HRB, 1人)', rmb: 2909, twd: '', note: '已訂位・1/5去 1/13回（浦東轉機・直掛）' },
-  { date: '2027-01-05', category: '團費', payMethod: '轉帳', name: '印象長白 6天5晚私享小團', rmb: '', twd: '', note: '自行填入團費金額' },
-  { date: '2027-01-10', category: '住宿', payMethod: '刷卡', name: '哈爾濱博物館亞朵酒店 (3晚)', rmb: '', twd: '', note: '1/10–1/13 續住' },
-  { date: '2027-01-11', category: '門票', payMethod: '支付寶／微信', name: '太陽島雪博會＋冰雪大世界門票', rmb: '', twd: '', note: '1/11 自由行' },
-  { date: '2027-01-12', category: '餐飲', payMethod: '支付寶／微信', name: '紅專街早市＆東北菜晚餐', rmb: '', twd: '', note: '1/12 自由行' }
+  { date: '2027-01-05', category: '機票', payMethod: '支付寶／微信', name: '東航來回機票 (TPE ↔ HRB, 1人)', rmb: 2909, twd: '', note: '已訂位・1/5去 1/13回（浦東轉機・直掛）' },
+  { date: '2027-01-05', category: '機票', payMethod: '支付寶／微信', name: '東航來回機票 (TPE ↔ HRB, 1人)', rmb: 2909, twd: '', note: '已訂位・1/5去 1/13回（浦東轉機・直掛）' },
+  { date: '2027-01-07', category: '門票', payMethod: '支付寶／微信', name: '哈尔滨冰雪大世界快速通', rmb: 988, twd: '', note: '' },
+  { date: '2027-01-07', category: '門票', payMethod: '支付寶／微信', name: '哈尔滨冰雪大世界快速通', rmb: 988, twd: '', note: '' },
+  { date: '2027-01-07', category: '住宿', payMethod: '支付寶／微信', name: '亞朵酒店3晚', rmb: 1500, twd: '', note: '1/5.1/11.1/12' },
+  { date: '2027-01-07', category: '團費', payMethod: '支付寶／微信', name: '訂金', rmb: 600, twd: '', note: '1/12 自由行' }
 ];
 
 let rows = [];
@@ -585,6 +588,45 @@ function exportCSV() {
 
   const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
   downloadBlob(blob, '2027_哈爾濱旅行費用支出表.csv');
+}
+
+function exportBackup() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    exchangeRate: getRate(),
+    rows: rows
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+  downloadBlob(blob, '2027_哈爾濱旅費備份.json');
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      const importedRows = Array.isArray(data) ? data : data.rows;
+      if (!Array.isArray(importedRows)) {
+        alert('檔案格式不正確，請選擇由本網頁匯出的 .json 備份檔。');
+        return;
+      }
+      if (data.exchangeRate) {
+        document.getElementById('exchangeRate').value = data.exchangeRate;
+      }
+      rows = importedRows;
+      saveData();
+      renderTable();
+      alert(`成功匯入 ${rows.length} 筆支出紀錄！`);
+    } catch (err) {
+      alert('讀取備份檔失敗，請確認檔案是否為有效的 JSON 備份檔。');
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
 }
 
 function downloadBlob(blob, filename) {
