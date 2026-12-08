@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 哈爾濱・長白山｜行前檢查清單、聯絡人與美食指南</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #0284c7;
+    --primary-dark: #0f2942;
+    --accent: #e11d48;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 22px 16px 48px;
+    line-height: 1.55;
+    font-size: 13.5px;
+  }
+  .container {
+    max-width: 940px;
+    margin: 0 auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f2942 0%, #0369a1 60%, #38bdf8 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.92;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--primary-dark);
+  }
+  .nav-btn.pink {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #be123c;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 10px;
+  }
+  .progress-bar {
+    width: 110px;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #0ea5e9;
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  h2 {
+    font-size: 16px;
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+    margin: 24px 0 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .checklist.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .checklist.grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .checklist.grid-3 li {
+    margin-bottom: 0;
+    border: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 10px;
+  }
+  .checklist.grid-3 li.done {
+    border-color: #86efac;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    border-bottom: 1px dashed #e2e8f0;
+    transition: background 0.15s ease;
+  }
+  .checklist li:last-child { border-bottom: none; margin-bottom: 0; }
+  .checklist input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: #16a34a;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .checklist label {
+    cursor: pointer;
+    flex: 1;
+    font-size: 13px;
+  }
+  .checklist li.done {
+    background: #ecfdf5;
+    border-bottom-color: #bbf7d0;
+  }
+  .checklist li.done label strong {
+    color: #15803d;
+  }
+  .sub-note {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .del-mini {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 2px 5px;
+  }
+  .del-mini:hover { color: #e11d48; }
+
+  .add-inline {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .add-inline input, .add-inline select {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .add-inline input { flex: 1; }
+  button.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button.btn-primary:hover { background: #0369a1; }
+  button.btn-soft {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Contacts Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+  }
+  th {
+    background: #f0f9ff;
+    color: #0c4a6e;
+    text-align: left;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    border-bottom: 1.5px solid #bae6fd;
+  }
+  td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  td input[type="text"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+
+  /* Food Grid */
+  .food-tag {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .food-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+  }
+  .food-list li { margin-bottom: 5px; }
+
+  /* Cloud & Local Vault */
+  .vault-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .vault-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .vault-row input[type="url"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-top: 8px;
+    background: #ffffff;
+  }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+  .modal-body {
+    padding: 14px;
+    overflow: auto;
+    text-align: center;
+  }
+  .modal-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .modal-body iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>🧳 2027 哈爾濱・長白山・延吉｜行前準備、聯絡人與美食指南</h1>
+    <p>2027/01/05 – 01/13｜依您的東北路線量身整理・勾選進度與聯絡人資料皆會自動儲存在本機瀏覽器</p>
+  </div>
+
+  <div class="nav-bar">
+    <div class="nav-links">
+      <a class="nav-btn" href="index.html">← 回到 9天8夜行程表</a>
+      <a class="nav-btn pink" href="2027_%E5%93%88%E7%88%BE%E6%BF%B1%E6%97%85%E8%A1%8C%E8%B2%BB%E7%94%A8%E6%94%AF%E5%87%BA%E8%A1%A8.html">🧾 前往旅行費用支出表</a>
+    </div>
+    <div class="progress-wrap">
+      <span>✅ 行前完成度：<span id="progressText">0 / 0</span></span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <!-- Section 1: Pre-trip Checklist -->
+  <h2>✅ 行前檢查清單（可點擊勾選・自動儲存）</h2>
+  <div class="grid-2" id="checklistGrid"></div>
+
+  <div class="card" style="margin-top: 14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong style="font-size:13.5px; color:#0f2942;">➕ 新增自訂行前項目</strong>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn-soft" onclick="exportPageBackup()">📤 匯出本頁備份 (.json)</button>
+        <button class="btn-soft" onclick="document.getElementById('importPageInput').click()">📥 匯入本頁備份</button>
+        <input type="file" id="importPageInput" accept=".json,application/json" style="display:none;" onchange="importPageBackup(event)">
+        <button class="btn-soft" onclick="resetChecklist()">↺ 恢復預設清單</button>
+      </div>
+    </div>
+    <div class="add-inline">
+      <select id="newCat">
+        <option value="health">🎒 必備項目</option>
+        <option value="offline">📁 截圖與檔案</option>
+      </select>
+      <input type="text" id="newItemTitle" placeholder="輸入自訂準備項目（例如：購買中港澳 eSIM）">
+      <button class="btn-primary" onclick="addCheckItem()">新增</button>
+    </div>
+  </div>
+
+  <!-- Hidden shared file input for per-item screenshot/file upload -->
+  <input type="file" id="itemFileInput" multiple accept="image/*,.pdf" style="display:none;" onchange="handleItemFileUpload(event)">
+
+  <!-- Section 2: Contacts -->
+  <h2>📞 行程聯絡人紀錄表（可自由填寫・自動儲存）</h2>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:12.5px; color:#64748b;">建議出發前將導遊、接機司機、飯店電話與保險救援專線填好，沒網路時也可直接打開查看。</span>
+      <button class="btn-primary" onclick="addContact()">＋ 新增聯絡人</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 19%;">單位／角色</th>
+            <th style="width: 16%;">聯絡人姓名</th>
+            <th style="width: 24%;">電話 / WeChat ID</th>
+            <th style="width: 35%;">地址或備註</th>
+            <th style="width: 6%;"></th>
+          </tr>
+        </thead>
+        <tbody id="contactBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 3: Food Recommendations -->
+  <h2>🍜 沿線必吃美食推薦（依路線地區整理）</h2>
+  <div class="grid-2">
+    <div class="card">
+      <span class="food-tag">❄️ 哈爾濱（1/5–1/6 &amp; 1/11–1/12）</span>
+      <h3>冰城經典東北菜・早市・俄式風味</h3>
+      <ul class="food-list">
+        <li><strong>鍋包肉</strong>：百年老店「老廚家」（道台府創始店，酸甜酥脆必點）。</li>
+        <li><strong>鐵鍋燉</strong>：山河屯鐵鍋燉（大鵝／排骨燉豆角粉條配玉米餅子，冬天吃超暖）。</li>
+        <li><strong>紅專街早市（1/6 必逛）</strong>：尹胖子油炸糕、雞蛋漢堡、豆腐腦、熱羊湯、冰糖葫蘆、凍梨。</li>
+        <li><strong>中華巴洛克街區</strong>：老鼎豐糕點、張包鋪（排骨包子＋豆腐腦）。</li>
+        <li><strong>中央大街＆伴手禮</strong>：馬迭爾冰棍（原味奶香）、秋林里道斯紅腸、格瓦斯、大列巴、俄式西餐（波特曼／華梅西餐廳）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="food-tag">🏔️ 亞布力・雪鄉・鏡泊湖（1/7–1/9）</span>
+      <h3>林海雪原農家菜・冬捕鮮魚</h3>
+      <ul class="food-list">
+        <li><strong>東北農家菜</strong>：小雞燉蘑菇（榛蘑）、殺豬菜（酸菜白肉血腸）、豬肉燉粉條。</li>
+        <li><strong>雪鄉特色小吃</strong>：東北凍梨／凍柿子（泡冷水退冰出脆冰殼再吃）、烤地瓜、雪地粘豆包。</li>
+        <li><strong>鏡泊湖冬捕全魚宴（1/9）</strong>：湖水現撈的清燉胖頭魚湯、醬燜鯽魚，寒冬喝熱魚湯最對味。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="food-tag">🌋 長白山・二道白河（1/9–1/10）</span>
+      <h3>溫泉美食・韓式暖鍋</h3>
+      <ul class="food-list">
+        <li><strong>長白山溫泉雞蛋</strong>：聚龍溫泉群旁用 83°C 天然硫磺泉煮熟，蛋白嫩滑像豆花（僅蛋黃凝固）。</li>
+        <li><strong>二道白河鎮晚餐</strong>：東北鐵鍋燉大鵝、朝鮮族部隊鍋／石鍋拌飯、辣白菜炒五花肉。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="food-tag">🇰🇷 延吉（1/10–1/11）</span>
+      <h3>朝鮮族美食天堂（必吃清單！）</h3>
+      <ul class="food-list">
+        <li><strong>延吉水上市場早市</strong>：現打打糕、米腸、七彩油條、土豆餅、泡菜。</li>
+        <li><strong>延吉冷麵＋鍋包肉</strong>：服務大樓延吉冷麵（冰涼蕎麥麵配熱呼呼鍋包肉，在地經典吃法）。</li>
+        <li><strong>參雞湯＆包飯</strong>：張師傅參雞湯、元奶奶包飯（五花肉生菜包飯）。</li>
+        <li><strong>韓式烤肉＆咖啡</strong>：延邊特色炭火烤肉、延吉大學網紅牆旁咖啡廳（買「延吉」字樣杯套拍照）。</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- Preview Modal -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="modalTitle">查看檔案</span>
+      <button class="btn-soft" onclick="closeModal()">✕ 關閉</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const CHECK_KEY = 'harbin_2027_checklist_v8';
+const CONTACT_KEY = 'harbin_2027_contacts_v1';
+const DRIVE_KEY = 'harbin_2027_drive_url_v1';
+
+const CAT_META = {
+  health: { title: '🎒 必備項目' },
+  offline: { title: '📁 截圖與檔案' }
+};
+
+const DEFAULT_CHECKS = [
+  { id: 'c4', cat: 'health', done: false, text: '流感疫苗', note: '出發前 2 週接種' },
+  { id: 'c5a', cat: 'health', done: false, text: '感冒退燒藥', note: '' },
+  { id: 'c5b', cat: 'health', done: false, text: '腸胃藥', note: '' },
+  { id: 'c5c', cat: 'health', done: false, text: '暈車藥', note: 'D4/D6 長途拉車' },
+  { id: 'c5d', cat: 'health', done: false, text: 'OK 繃', note: '' },
+  { id: 'c5e', cat: 'health', done: false, text: '保濕乳液', note: '東北極乾燥' },
+  { id: 'c5f', cat: 'health', done: false, text: '護唇膏', note: '' },
+  { id: 'c6a', cat: 'health', done: false, text: '極寒暖暖包', note: '貼式／手握／鞋底' },
+  { id: 'c6b', cat: 'health', done: false, text: '手機防凍貼／行動電源', note: '防低溫關機' },
+  { id: 'c7', cat: 'health', done: false, text: '太陽眼鏡', note: '防雪盲刺眼' },
+
+  { id: 'c11', cat: 'offline', done: false, text: '東航來回機票電子憑證截圖', note: '1/5 TPE→HRB、1/13 HRB→TPE（含訂位代號、航班時間與浦東轉機直掛資訊）。', cloudUrl: 'https://drive.google.com/file/d/1zIEqczNErTSXtmyxEgA0UCg8xB5jo-v3/view?usp=share_link' },
+  { id: 'c12', cat: 'offline', done: false, text: '哈爾濱博物館亞朵酒店訂房憑證截圖', note: '1/5、1/11–1/12 住宿訂單，含飯店中文地址與電話（給司機看）。', cloudUrl: '' },
+  { id: 'c13', cat: 'offline', done: false, text: '6 天 5 晚私享小團確認單＆冰雪大世界快速通憑證', note: '含行程確認書、贈送項目明細與 1/12 快速通 QR Code 截圖。', cloudUrl: '' },
+  { id: 'c14', cat: 'offline', done: false, text: '下載高德地圖「離線地圖包」', note: '事先下載：哈爾濱市、牡丹江市（雪鄉/鏡泊湖）、延邊州（長白山/延吉）。', cloudUrl: '' },
+  { id: 'c15', cat: 'offline', done: false, text: '準備中港澳免翻牆 eSIM／漫遊與證件照備份', note: '確保大陸境內可正常使用 LINE 與聯絡台灣親友；手機存一份台胞證／護照照片備份。', cloudUrl: '' }
+];
+
+const DEFAULT_CONTACTS = [
+  { role: '🛫 哈爾濱接機司導', name: '', phone: '', note: '1/5 22:55 落地接機用' },
+  { role: '❄️ 6天5晚小團領隊／客服', name: '', phone: '', note: '1/6–1/11 參團聯繫（WeChat）' },
+  { role: '🏨 哈爾濱博物館亞朵酒店', name: '飯店櫃檯', phone: '', note: '哈爾濱市南崗區（地鐵博物館站旁）' },
+  { role: '✈️ 中國東方航空客服', name: '東航官方客服', phone: '+86-21-95530', note: '航班異動或行李查詢' },
+  { role: '🛡️ 旅平險海外急難救助', name: '', phone: '', note: '保單號碼：' },
+  { role: '🏠 台灣緊急聯絡人', name: '', phone: '', note: '' }
+];
+
+let checks = [];
+let contacts = [];
+
+function loadAll() {
+  try {
+    checks = JSON.parse(localStorage.getItem(CHECK_KEY)) || structuredClone(DEFAULT_CHECKS);
+  } catch { checks = structuredClone(DEFAULT_CHECKS); }
+  try {
+    contacts = JSON.parse(localStorage.getItem(CONTACT_KEY)) || structuredClone(DEFAULT_CONTACTS);
+  } catch { contacts = structuredClone(DEFAULT_CONTACTS); }
+}
+
+function saveChecks() { localStorage.setItem(CHECK_KEY, JSON.stringify(checks)); }
+function saveContacts() { localStorage.setItem(CONTACT_KEY, JSON.stringify(contacts)); }
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let itemFilesCache = {};
+
+async function refreshFilesCache() {
+  try {
+    const db = await getDB();
+    const all = await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readonly');
+      const req = tx.objectStore('files').getAll();
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+    itemFilesCache = {};
+    all.forEach(f => {
+      const k = f.itemId || 'general';
+      if (!itemFilesCache[k]) itemFilesCache[k] = [];
+      itemFilesCache[k].push(f);
+    });
+  } catch {
+    itemFilesCache = {};
+  }
+}
+
+function renderChecklist() {
+  const grid = document.getElementById('checklistGrid');
+  grid.innerHTML = '';
+
+  Object.keys(CAT_META).forEach(cat => {
+    const items = checks.filter(i => i.cat === cat);
+    const doneCount = items.filter(i => i.done).length;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.gridColumn = '1 / -1';
+    card.innerHTML = `<h3><span>${CAT_META[cat].title}</span><span style="font-size:12px;color:#64748b;">${doneCount}/${items.length}</span></h3>`;
+
+    const ul = document.createElement('ul');
+    ul.className = cat === 'health' ? 'checklist grid-3' : 'checklist';
+
+    items.forEach(item => {
+      const li = document.createElement('li');
+      if (item.done) li.className = 'done';
+      const hasCloud = !!(item.cloudUrl && item.cloudUrl.trim());
+      const fileBtns = cat === 'offline' ? `
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+          ${hasCloud ? `<a href="${esc(item.cloudUrl)}" target="_blank" class="btn-soft" style="padding:4px 10px; font-size:12px; background:#e0f2fe; border-color:#7dd3fc; color:#0369a1; text-decoration:none;">☁️ 開啟雲端檔案</a>` : ''}
+          <button class="btn-soft" style="padding:4px 10px; font-size:12px;" onclick="setCloudUrl('${item.id}')">🔗 ${hasCloud ? '修改雲端連結' : '設定雲端連結'}</button>
+        </div>
+      ` : '';
+      li.innerHTML = `
+        <input type="checkbox" id="${item.id}" ${item.done ? 'checked' : ''} onchange="toggleCheck('${item.id}')">
+        <label for="${item.id}">
+          <strong>${esc(item.text)}</strong>
+          ${item.note ? `<span class="sub-note">${esc(item.note)}</span>` : ''}
+          ${fileBtns}
+        </label>
+      `;
+      ul.appendChild(li);
+    });
+
+    card.appendChild(ul);
+    grid.appendChild(card);
+  });
+
+  const total = checks.length;
+  const done = checks.filter(i => i.done).length;
+  document.getElementById('progressText').textContent = `${done} / ${total}`;
+  document.getElementById('progressFill').style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+}
+
+function toggleCheck(id) {
+  const target = checks.find(i => i.id === id);
+  if (target) {
+    target.done = !target.done;
+    saveChecks();
+    renderChecklist();
+  }
+}
+
+function addCheckItem() {
+  const cat = document.getElementById('newCat').value;
+  const input = document.getElementById('newItemTitle');
+  const text = input.value.trim();
+  if (!text) return;
+  checks.push({ id: 'c_' + Date.now(), cat, done: false, text, note: '' });
+  input.value = '';
+  saveChecks();
+  renderChecklist();
+}
+
+function deleteCheck(id) {
+  checks = checks.filter(i => i.id !== id);
+  saveChecks();
+  renderChecklist();
+}
+
+function resetChecklist() {
+  if (!confirm('確定要恢復為預設檢查清單嗎？')) return;
+  checks = structuredClone(DEFAULT_CHECKS);
+  saveChecks();
+  renderChecklist();
+}
+
+function exportPageBackup() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    checks: checks,
+    contacts: contacts
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '2027_哈爾濱行前清單與聯絡人備份.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importPageBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (Array.isArray(data.checks)) {
+        checks = data.checks.filter(i => i.cat !== 'docs');
+        saveChecks();
+      }
+      if (Array.isArray(data.contacts)) {
+        contacts = data.contacts;
+        saveContacts();
+      }
+      renderChecklist();
+      renderContacts();
+      alert('成功匯入本頁清單與聯絡人資料！');
+    } catch (err) {
+      alert('讀取備份檔失敗，請確認是否為有效的 .json 備份檔。');
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function renderContacts() {
+  const tbody = document.getElementById('contactBody');
+  tbody.innerHTML = '';
+  contacts.forEach((c, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" value="${esc(c.role)}" placeholder="單位／角色" oninput="updateContact(${idx}, 'role', this.value)"></td>
+      <td><input type="text" value="${esc(c.name)}" placeholder="姓名" oninput="updateContact(${idx}, 'name', this.value)"></td>
+      <td><input type="text" value="${esc(c.phone)}" placeholder="電話 / WeChat" oninput="updateContact(${idx}, 'phone', this.value)"></td>
+      <td><input type="text" value="${esc(c.note)}" placeholder="地址或備註" oninput="updateContact(${idx}, 'note', this.value)"></td>
+      <td style="text-align:center;"><button class="del-mini" title="刪除" onclick="deleteContact(${idx})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateContact(idx, field, val) {
+  contacts[idx][field] = val;
+  saveContacts();
+}
+
+function addContact() {
+  contacts.push({ role: '', name: '', phone: '', note: '' });
+  saveContacts();
+  renderContacts();
+}
+
+function deleteContact(idx) {
+  contacts.splice(idx, 1);
+  saveContacts();
+  renderContacts();
+}
+
+// --- iCloud Drive Folder & Per-item Cloud URL ---
+const ICLOUD_URL = 'https://www.icloud.com/iclouddrive/02c9Cj2o3GSqUX72LbrBPcoQw#%E5%93%88%E7%88%BE%E6%BF%B1';
+function openDrive() {
+  window.open(ICLOUD_URL, '_blank');
+}
+
+function setCloudUrl(id) {
+  const target = checks.find(i => i.id === id);
+  if (!target) return;
+  const next = prompt(`請貼上「${target.text}」的 iCloud / 雲端連結（留空可清除）：`, target.cloudUrl || '');
+  if (next === null) return;
+  target.cloudUrl = next.trim();
+  saveChecks();
+  renderChecklist();
+}
+
+// --- Per-item Local Offline File Vault (IndexedDB, never uploaded to GitHub) ---
+let dbPromise = null;
+let currentUploadItemId = null;
+
+function getDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open('HarbinTripVaultDB', 1);
+    req.onupgradeneeded = e => {
+      e.target.result.createObjectStore('files', { keyPath: 'id' });
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+  return dbPromise;
+}
+
+function triggerItemUpload(itemId) {
+  currentUploadItemId = itemId;
+  document.getElementById('itemFileInput').click();
+}
+
+async function handleItemFileUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (!files.length || !currentUploadItemId) return;
+  const db = await getDB();
+  for (const file of files) {
+    const dataUrl = await new Promise(res => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.readAsDataURL(file);
+    });
+    await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put({
+        id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        itemId: currentUploadItemId,
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        dataUrl
+      });
+      tx.oncomplete = res;
+      tx.onerror = rej;
+    });
+  }
+  event.target.value = '';
+  await refreshFilesCache();
+  renderChecklist();
+}
+
+function viewItemFiles(itemId, itemTitle) {
+  const files = itemFilesCache[itemId] || [];
+  document.getElementById('modalTitle').textContent = itemTitle || '查看檔案';
+  const body = document.getElementById('modalBody');
+  if (!files.length) {
+    body.innerHTML = `
+      <div style="padding:24px 12px; color:#64748b;">
+        <p style="margin-bottom:14px;">此項目尚未上傳任何本機截圖或檔案。</p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="closeModal(); triggerItemUpload('${itemId}')">📤 立即上傳截圖／檔案</button>
+          <button class="btn-soft" onclick="openDrive()">☁️ 開啟 iCloud 哈爾濱資料夾</button>
+        </div>
+      </div>
+    `;
+  } else {
+    body.innerHTML = files.map(f => {
+      const preview = (f.type || '').startsWith('image/')
+        ? `<img src="${f.dataUrl}" alt="${esc(f.name)}" style="margin-top:8px;">`
+        : `<iframe src="${f.dataUrl}" style="margin-top:8px;"></iframe>`;
+      return `
+        <div style="border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px; text-align:left;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13px;">📄 ${esc(f.name)}</strong>
+            <button class="btn-soft" style="color:#e11d48; border-color:#fecdd3;" onclick="deleteVaultFile('${f.id}', '${itemId}', '${esc(itemTitle)}')">🗑️ 刪除</button>
+          </div>
+          ${preview}
+        </div>
+      `;
+    }).join('');
+  }
+  document.getElementById('previewModal').classList.add('open');
+}
+
+async function deleteVaultFile(fileId, itemId, itemTitle) {
+  if (!confirm('確定要刪除此檔案嗎？')) return;
+  const db = await getDB();
+  await new Promise((res, rej) => {
+    const tx = db.transaction('files', 'readwrite');
+    tx.objectStore('files').delete(fileId);
+    tx.oncomplete = res;
+    tx.onerror = rej;
+  });
+  await refreshFilesCache();
+  renderChecklist();
+  viewItemFiles(itemId, itemTitle);
+}
+
+function closeModal() {
+  document.getElementById('previewModal').classList.remove('open');
+  document.getElementById('modalBody').innerHTML = '';
+}
+
+(async function init() {
+  loadAll();
+  await refreshFilesCache();
+  renderChecklist();
+  renderContacts();
+})();
+</script>
+</body>
+</html>
