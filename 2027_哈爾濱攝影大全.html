@@ -288,13 +288,6 @@
     </div>
   </div>
 
-  <div class="sync-note">
-    <strong>💡 如何讓「所有人打開網頁都看得到」您上傳的照片與連結？</strong><br>
-    1. 在此頁面新增地點、上傳照片或貼上參考連結後，點擊下方 <strong>「📤 匯出同步檔 (photos_data.json)」</strong>。<br>
-    2. 把下載的 <code>photos_data.json</code> 上傳到您的 GitHub <code>harbin</code> 儲存庫最外層（或傳給旅伴點 <strong>「📥 匯入備份」</strong>）。<br>
-    3. 只要 GitHub 上有 <code>photos_data.json</code>，<strong>任何人打開網頁都會自動載入所有照片</strong>；未來就算更新 HTML 網頁，資料也完全不會流失！
-  </div>
-
   <div class="card">
     <div class="toolbar">
       <div class="btn-group" style="flex:1;">
@@ -312,6 +305,7 @@
   </div>
 
   <input type="file" id="spotImageInput" multiple accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
+  <input type="file" id="coverImageInput" accept="image/*" style="display:none;" onchange="handleCoverUpload(event)">
 
   <div id="spotsContainer"></div>
 
@@ -341,33 +335,75 @@ const DEFAULT_SPOTS = [
 
 let spots = [];
 let uploadTargetSpotId = null;
+let coverTarget = null; // { sIdx, iIdx }
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function saveLocal() {
+function openPhotoDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('HarbinPhotoGalleryDB', 1);
+    req.onupgradeneeded = e => {
+      e.target.result.createObjectStore('store', { keyPath: 'key' });
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+
+async function saveLocal() {
   try {
-    localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(spots));
+    const db = await openPhotoDB();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('store', 'readwrite');
+      tx.objectStore('store').put({ key: 'spots', value: spots });
+      tx.oncomplete = res;
+      tx.onerror = rej;
+    });
   } catch (e) {
-    alert('瀏覽器本機儲存空間已接近上限，建議先按「📤 匯出同步檔 (photos_data.json)」保存備份！');
+    alert('儲存失敗，建議先按「📤 匯出同步檔 (photos_data.json)」保存備份！');
+  }
+}
+
+async function loadFromIDB() {
+  try {
+    const db = await openPhotoDB();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('store', 'readonly');
+      const req = tx.objectStore('store').get('spots');
+      req.onsuccess = () => res(req.result ? req.result.value : null);
+      req.onerror = () => rej(req.error);
+    });
+  } catch {
+    return null;
   }
 }
 
 async function initData() {
+  // 1. Check IndexedDB first
+  const idbData = await loadFromIDB();
+  if (Array.isArray(idbData)) {
+    spots = idbData;
+    renderSpots();
+    return;
+  }
+  // 2. Migrate any existing localStorage data to IndexedDB
   const localRaw = localStorage.getItem(PHOTO_STORAGE_KEY);
   if (localRaw) {
     try {
       spots = JSON.parse(localRaw);
+      await saveLocal();
+      localStorage.removeItem(PHOTO_STORAGE_KEY);
       renderSpots();
       return;
     } catch {}
   }
-  // Try loading shared photos_data.json from GitHub Pages if available
+  // 3. Try loading shared photos_data.json from GitHub Pages if available
   const loaded = await fetchServerJson(false);
   if (!loaded) {
     spots = structuredClone(DEFAULT_SPOTS);
-    saveLocal();
+    await saveLocal();
   }
   renderSpots();
 }
@@ -399,6 +435,24 @@ function pullFromServer() {
   fetchServerJson(true);
 }
 
+function getEmbedInfo(url) {
+  if (!url) return null;
+  // YouTube (watch, shorts, youtu.be)
+  let m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if (m) return { type: 'iframe', src: `https://www.youtube.com/embed/${m[1]}` };
+  // Bilibili BV
+  m = url.match(/bilibili\.com\/video\/(BV[A-Za-z0-9]+)/i);
+  if (m) return { type: 'iframe', src: `https://player.bilibili.com/player.html?bvid=${m[1]}&autoplay=0` };
+  // Google Drive file preview
+  m = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if (m) return { type: 'iframe', src: `https://drive.google.com/file/d/${m[1]}/preview` };
+  // Direct video file
+  if (/\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(url)) {
+    return { type: 'video', src: url };
+  }
+  return null;
+}
+
 function renderSpots() {
   const container = document.getElementById('spotsContainer');
   container.innerHTML = '';
@@ -411,29 +465,71 @@ function renderSpots() {
       ? `<div class="gallery-grid">${spot.items.map((item, iIdx) => {
           if (item.kind === 'image') {
             return `
-              <div class="photo-card">
-                <img class="photo-thumb" src="${item.src}" alt="${esc(item.caption)}" onclick="openZoom('${esc(item.caption || spot.name)}', '${item.src}')">
+              <div class="photo-card" style="border:1.5px solid #cbd5e1;">
+                <div style="position:relative;">
+                  <img class="photo-thumb" src="${item.src}" alt="${esc(item.caption)}" onclick="openZoom('${esc(item.caption || spot.name)}', '${item.src}')">
+                  <span style="position:absolute; left:8px; top:8px; background:rgba(15,41,66,0.82); color:#fff; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px;">📷 截圖</span>
+                </div>
                 <div class="photo-meta">
                   <span class="photo-caption" title="${esc(item.caption)}">${esc(item.caption || '參考圖片')}</span>
                   <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
                 </div>
               </div>
             `;
-          } else {
+          }
+          const embed = getEmbedInfo(item.src);
+          if (embed && embed.type === 'video') {
             return `
-              <div class="photo-card">
-                <div class="link-box">
-                  <div style="font-size:26px;">🔗</div>
-                  <div style="font-size:13.5px; font-weight:600; color:#0f2942; word-break:break-word;">${esc(item.caption || '參考連結')}</div>
-                  <a href="${esc(item.src)}" target="_blank" class="btn-link btn-primary" style="padding:5px 12px; font-size:13px;">開啟連結 →</a>
-                </div>
+              <div class="photo-card" style="border:1.5px solid #93c5fd;">
+                <video class="photo-thumb" src="${esc(embed.src)}" controls preload="metadata" style="background:#000;"></video>
                 <div class="photo-meta">
-                  <span class="photo-caption" style="color:#64748b;">外部／雲端連結</span>
+                  <span class="photo-caption" title="${esc(item.caption)}">🎬 ${esc(item.caption || '參考影片')}</span>
                   <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
                 </div>
               </div>
             `;
           }
+          if (embed && embed.type === 'iframe') {
+            return `
+              <div class="photo-card" style="border:1.5px solid #93c5fd;">
+                <iframe src="${esc(embed.src)}" style="width:100%; height:165px; border:none; background:#000;" allowfullscreen loading="lazy"></iframe>
+                <div class="photo-meta">
+                  <span class="photo-caption" title="${esc(item.caption)}">🎬 <a href="${esc(item.src)}" target="_blank" style="color:#0284c7;text-decoration:none;">${esc(item.caption || '參考影片')}</a></span>
+                  <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
+                </div>
+              </div>
+            `;
+          }
+          if (item.cover) {
+            return `
+              <div class="photo-card" style="border:2px solid #fb7185; background:#fff1f2;">
+                <a href="${esc(item.src)}" target="_blank" style="display:block; position:relative;">
+                  <img class="photo-thumb" src="${item.cover}" alt="${esc(item.caption)}">
+                  <span style="position:absolute; left:8px; top:8px; background:#e11d48; color:#fff; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.2);">🔗 外部連結</span>
+                  <span style="position:absolute; right:8px; bottom:8px; background:rgba(225,29,72,0.9); color:#fff; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px;">點圖開啟 →</span>
+                </a>
+                <div class="photo-meta" style="background:#fff1f2; border-top-color:#fecdd3;">
+                  <span class="photo-caption" title="${esc(item.caption)}"><a href="${esc(item.src)}" target="_blank" style="color:#be123c;font-weight:700;text-decoration:none;">${esc(item.caption || '參考連結')}</a></span>
+                  <button class="btn-soft" style="padding:2px 7px; font-size:11.5px;" onclick="triggerCoverUpload(${sIdx}, ${iIdx})">🖼️ 換圖</button>
+                  <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="photo-card" style="border:2px solid #fb7185; background:#fff1f2;">
+              <div class="link-box" style="background:#fff1f2;">
+                <span style="background:#e11d48; color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:6px;">🔗 外部連結</span>
+                <div style="font-size:14px; font-weight:700; color:#881337; word-break:break-word;">${esc(item.caption || '參考連結')}</div>
+                <a href="${esc(item.src)}" target="_blank" class="btn-link btn-primary" style="background:#e11d48; padding:5px 12px; font-size:13px;">開啟連結 →</a>
+              </div>
+              <div class="photo-meta" style="background:#fff1f2; border-top-color:#fecdd3;">
+                <span class="photo-caption" style="color:#9f1239;">小紅書／外部連結</span>
+                <button class="btn-soft" style="padding:2px 7px; font-size:11.5px;" onclick="triggerCoverUpload(${sIdx}, ${iIdx})">🖼️ 設封面圖</button>
+                <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
+              </div>
+            </div>
+          `;
         }).join('')}</div>`
       : `<div style="color:#94a3b8; font-size:14px; padding:10px 0;">尚無照片或參考連結，可點擊上方按鈕上傳圖片或貼上連結。</div>`;
 
@@ -480,7 +576,7 @@ function triggerImageUpload(spotId) {
   document.getElementById('spotImageInput').click();
 }
 
-function compressImage(file, maxWidth = 1100, quality = 0.78) {
+function compressImage(file, maxWidth = 900, quality = 0.72) {
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -522,6 +618,25 @@ async function handleImageUpload(event) {
   event.target.value = '';
   saveLocal();
   renderSpots();
+}
+
+function triggerCoverUpload(sIdx, iIdx) {
+  coverTarget = { sIdx, iIdx };
+  document.getElementById('coverImageInput').click();
+}
+
+async function handleCoverUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file || !coverTarget) return;
+  const { sIdx, iIdx } = coverTarget;
+  const dataUrl = await compressImage(file);
+  if (spots[sIdx] && spots[sIdx].items[iIdx]) {
+    spots[sIdx].items[iIdx].cover = dataUrl;
+    saveLocal();
+    renderSpots();
+  }
+  event.target.value = '';
+  coverTarget = null;
 }
 
 function addLinkToSpot(sIdx) {
