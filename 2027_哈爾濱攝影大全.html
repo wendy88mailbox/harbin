@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 哈爾濱・長白山｜攝影大全與機位參考</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --primary: #0284c7;
+    --primary-dark: #0f2942;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 22px 16px 48px;
+    line-height: 1.6;
+    font-size: 15.5px;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f2942 0%, #1e40af 55%, #38bdf8 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.92;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--primary-dark);
+  }
+  .nav-btn.pink {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #be123c;
+  }
+  .nav-btn.blue {
+    background: #f0f9ff;
+    border-color: #7dd3fc;
+    color: #0369a1;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+  }
+  .sync-note {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 4px solid #0284c7;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #0c4a6e;
+    margin-bottom: 16px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type="text"], input[type="url"] {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--text);
+  }
+  button, .btn-link {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-soft {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+  }
+  .btn-soft:hover { background: #f1f5f9; }
+  .btn-danger {
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+
+  .spot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .spot-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0;
+  }
+  .spot-tip {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .spot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .photo-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .photo-thumb {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    cursor: pointer;
+    display: block;
+    background: #e2e8f0;
+  }
+  .link-box {
+    padding: 16px 12px;
+    text-align: center;
+    background: #f0f9ff;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .photo-meta {
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .photo-caption {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.8);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+  .modal-body {
+    padding: 14px;
+    overflow: auto;
+    text-align: center;
+  }
+  .modal-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>📸 2027 哈爾濱・長白山｜攝影大全與機位參考</h1>
+    <p>自訂拍攝地點、收集參考美照與雲端連結・支援整包匯出同步，所有旅伴都能一起查看</p>
+  </div>
+
+  <div class="nav-bar">
+    <div class="nav-links">
+      <a class="nav-btn" href="index.html">← 回到 9天8夜行程表</a>
+      <a class="nav-btn blue" href="2027_%E5%93%88%E7%88%BE%E6%BF%B1%E8%A1%8C%E5%89%8D%E6%BA%96%E5%82%99%E8%88%87%E7%BE%8E%E9%A3%9F%E6%B8%85%E5%96%AE.html">🧳 行前清單與美食</a>
+      <a class="nav-btn pink" href="2027_%E5%93%88%E7%88%BE%E6%BF%B1%E6%97%85%E8%A1%8C%E8%B2%BB%E7%94%A8%E6%94%AF%E5%87%BA%E8%A1%A8.html">🧾 旅行費用支出表</a>
+    </div>
+  </div>
+
+  <div class="sync-note">
+    <strong>💡 如何讓「所有人打開網頁都看得到」您上傳的照片與連結？</strong><br>
+    1. 在此頁面新增地點、上傳照片或貼上參考連結後，點擊下方 <strong>「📤 匯出同步檔 (photos_data.json)」</strong>。<br>
+    2. 把下載的 <code>photos_data.json</code> 上傳到您的 GitHub <code>harbin</code> 儲存庫最外層（或傳給旅伴點 <strong>「📥 匯入備份」</strong>）。<br>
+    3. 只要 GitHub 上有 <code>photos_data.json</code>，<strong>任何人打開網頁都會自動載入所有照片</strong>；未來就算更新 HTML 網頁，資料也完全不會流失！
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div class="btn-group" style="flex:1;">
+        <input type="text" id="newSpotName" placeholder="輸入拍攝地點（例如：聖索菲亞教堂、雪景人像）" style="min-width:220px; flex:1;">
+        <input type="text" id="newSpotTip" placeholder="拍攝建議／備註（選填）" style="min-width:180px; flex:1;">
+        <button class="btn-primary" onclick="addSpot()">＋ 新增拍攝地點</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" style="background:#059669;" onclick="exportPhotosJson()">📤 匯出同步檔 (photos_data.json)</button>
+        <button class="btn-soft" onclick="document.getElementById('importPhotoInput').click()">📥 匯入備份 (.json)</button>
+        <input type="file" id="importPhotoInput" accept=".json,application/json" style="display:none;" onchange="importPhotosJson(event)">
+        <button class="btn-soft" onclick="pullFromServer()">🔄 同步 GitHub 最新照片</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="spotImageInput" multiple accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
+
+  <div id="spotsContainer"></div>
+
+</div>
+
+<!-- Zoom Modal -->
+<div class="modal-backdrop" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="zoomTitle">圖片預覽</span>
+      <button class="btn-soft" onclick="closeZoom()">✕ 關閉</button>
+    </div>
+    <div class="modal-body" id="zoomBody"></div>
+  </div>
+</div>
+
+<script>
+const PHOTO_STORAGE_KEY = 'harbin_2027_photos_v1';
+
+const DEFAULT_SPOTS = [
+  { id: 's1', name: '⛪ 聖索菲亞大教堂', tip: '建議機位：傍晚藍調亮燈時刻、教堂廣場右側長椅與拱門取景', items: [] },
+  { id: 's2', name: '❄️ 冰雪大世界', tip: '建議機位：15:30 入園拍夕陽藍調＋17:00 後全區冰燈夜景、大摩天輪全景', items: [] },
+  { id: 's3', name: '🌲 雪景／亞雪公路／雪鄉', tip: '建議機位：棒槌山夢幻棧道俯瞰雪蘑菇屋頂、潑水成冰（逆光拍攝最美）', items: [] },
+  { id: 's4', name: '🌋 長白山天池・魔界霧凇漂流', tip: '建議機位：清晨漂流霧氣樹掛、長白山北坡天池全景', items: [] },
+  { id: 's5', name: '☕ 延吉大學網紅彈幕牆', tip: '建議機位：手持「延吉」字樣咖啡杯，對街仰拍雙語霓虹招牌牆', items: [] }
+];
+
+let spots = [];
+let uploadTargetSpotId = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(spots));
+  } catch (e) {
+    alert('瀏覽器本機儲存空間已接近上限，建議先按「📤 匯出同步檔 (photos_data.json)」保存備份！');
+  }
+}
+
+async function initData() {
+  const localRaw = localStorage.getItem(PHOTO_STORAGE_KEY);
+  if (localRaw) {
+    try {
+      spots = JSON.parse(localRaw);
+      renderSpots();
+      return;
+    } catch {}
+  }
+  // Try loading shared photos_data.json from GitHub Pages if available
+  const loaded = await fetchServerJson(false);
+  if (!loaded) {
+    spots = structuredClone(DEFAULT_SPOTS);
+    saveLocal();
+  }
+  renderSpots();
+}
+
+async function fetchServerJson(showAlert = true) {
+  try {
+    const res = await fetch('photos_data.json?t=' + Date.now());
+    if (!res.ok) {
+      if (showAlert) alert('目前 GitHub 上尚未上傳 photos_data.json，請先新增照片後匯出並上傳至儲存庫！');
+      return false;
+    }
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : data.spots;
+    if (Array.isArray(list)) {
+      spots = list;
+      saveLocal();
+      renderSpots();
+      if (showAlert) alert('已成功從 GitHub 載入最新攝影資料！');
+      return true;
+    }
+  } catch (e) {
+    if (showAlert) alert('無法讀取 photos_data.json（若為本機直接開啟 HTML，請使用「📥 匯入備份 (.json)」）。');
+  }
+  return false;
+}
+
+function pullFromServer() {
+  if (!confirm('確定要從 GitHub 的 photos_data.json 重新載入並覆蓋目前畫面嗎？')) return;
+  fetchServerJson(true);
+}
+
+function renderSpots() {
+  const container = document.getElementById('spotsContainer');
+  container.innerHTML = '';
+
+  spots.forEach((spot, sIdx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const itemsHtml = (spot.items && spot.items.length)
+      ? `<div class="gallery-grid">${spot.items.map((item, iIdx) => {
+          if (item.kind === 'image') {
+            return `
+              <div class="photo-card">
+                <img class="photo-thumb" src="${item.src}" alt="${esc(item.caption)}" onclick="openZoom('${esc(item.caption || spot.name)}', '${item.src}')">
+                <div class="photo-meta">
+                  <span class="photo-caption" title="${esc(item.caption)}">${esc(item.caption || '參考圖片')}</span>
+                  <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
+                </div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="photo-card">
+                <div class="link-box">
+                  <div style="font-size:26px;">🔗</div>
+                  <div style="font-size:13.5px; font-weight:600; color:#0f2942; word-break:break-word;">${esc(item.caption || '參考連結')}</div>
+                  <a href="${esc(item.src)}" target="_blank" class="btn-link btn-primary" style="padding:5px 12px; font-size:13px;">開啟連結 →</a>
+                </div>
+                <div class="photo-meta">
+                  <span class="photo-caption" style="color:#64748b;">外部／雲端連結</span>
+                  <button class="btn-danger" style="padding:2px 7px;" onclick="deleteItem(${sIdx}, ${iIdx})">✕</button>
+                </div>
+              </div>
+            `;
+          }
+        }).join('')}</div>`
+      : `<div style="color:#94a3b8; font-size:14px; padding:10px 0;">尚無照片或參考連結，可點擊上方按鈕上傳圖片或貼上連結。</div>`;
+
+    card.innerHTML = `
+      <div class="spot-header">
+        <div>
+          <h3 class="spot-title">${esc(spot.name)}</h3>
+          ${spot.tip ? `<div class="spot-tip">💡 ${esc(spot.tip)}</div>` : ''}
+        </div>
+        <button class="btn-danger" onclick="deleteSpot(${sIdx})">🗑️ 刪除地點</button>
+      </div>
+      <div class="spot-actions">
+        <button class="btn-primary" onclick="triggerImageUpload('${spot.id}')">📷 上傳圖片</button>
+        <button class="btn-soft" onclick="addLinkToSpot(${sIdx})">🔗 新增圖片／參考連結</button>
+      </div>
+      ${itemsHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function addSpot() {
+  const nameEl = document.getElementById('newSpotName');
+  const tipEl = document.getElementById('newSpotTip');
+  const name = nameEl.value.trim();
+  const tip = tipEl.value.trim();
+  if (!name) return;
+  spots.unshift({ id: 's_' + Date.now(), name, tip, items: [] });
+  nameEl.value = '';
+  tipEl.value = '';
+  saveLocal();
+  renderSpots();
+}
+
+function deleteSpot(sIdx) {
+  if (!confirm(`確定要刪除「${spots[sIdx].name}」及其內所有照片嗎？`)) return;
+  spots.splice(sIdx, 1);
+  saveLocal();
+  renderSpots();
+}
+
+function triggerImageUpload(spotId) {
+  uploadTargetSpotId = spotId;
+  document.getElementById('spotImageInput').click();
+}
+
+function compressImage(file, maxWidth = 1100, quality = 0.78) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleImageUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (!files.length || !uploadTargetSpotId) return;
+  const spot = spots.find(s => s.id === uploadTargetSpotId);
+  if (!spot) return;
+
+  for (const file of files) {
+    const dataUrl = await compressImage(file);
+    spot.items.push({
+      kind: 'image',
+      src: dataUrl,
+      caption: file.name.replace(/\.[^.]+$/, '')
+    });
+  }
+  event.target.value = '';
+  saveLocal();
+  renderSpots();
+}
+
+function addLinkToSpot(sIdx) {
+  const url = prompt('請貼上圖片網址、IG／小紅書或 Google Drive／iCloud 參考連結：');
+  if (!url || !url.trim()) return;
+  const cleanUrl = url.trim();
+  const caption = prompt('請輸入照片說明或機位備註（選填）：', '參考機位／構圖') || '參考連結';
+  const isDirectImg = /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(cleanUrl);
+  spots[sIdx].items.push({
+    kind: isDirectImg ? 'image' : 'link',
+    src: cleanUrl,
+    caption: caption.trim()
+  });
+  saveLocal();
+  renderSpots();
+}
+
+function deleteItem(sIdx, iIdx) {
+  spots[sIdx].items.splice(iIdx, 1);
+  saveLocal();
+  renderSpots();
+}
+
+function exportPhotosJson() {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    spots: spots
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'photos_data.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importPhotosJson(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      const list = Array.isArray(data) ? data : data.spots;
+      if (!Array.isArray(list)) {
+        alert('檔案格式不正確，請選擇由本頁面匯出的 photos_data.json。');
+        return;
+      }
+      spots = list;
+      saveLocal();
+      renderSpots();
+      alert(`成功匯入 ${spots.length} 個拍攝地點的資料！`);
+    } catch {
+      alert('讀取備份檔失敗，請確認檔案格式。');
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function openZoom(title, src) {
+  document.getElementById('zoomTitle').textContent = title;
+  document.getElementById('zoomBody').innerHTML = `<img src="${src}" alt="${esc(title)}">`;
+  document.getElementById('zoomModal').classList.add('open');
+}
+
+function closeZoom() {
+  document.getElementById('zoomModal').classList.remove('open');
+  document.getElementById('zoomBody').innerHTML = '';
+}
+
+initData();
+</script>
+</body>
+</html>
